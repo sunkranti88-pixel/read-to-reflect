@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Read to Reflect Community</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f6f7fb;
+    }
+
+    .navbar {
+      background: white;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #cfd9df, #e2ebf0);
+      padding: 100px 20px;
+      text-align: center;
+    }
+
+    .section {
+      padding: 70px 20px;
+    }
+
+    .section-title {
+      font-weight: 600;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .card {
+      border: none;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .book-section {
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+    }
+
+    .book-img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      max-height: 350px;
+      background: #ddd;
+    }
+
+    footer {
+      background: #212529;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="#">Read to Reflect</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero mt-5">
+  <h1>Read to Reflect Community</h1>
+  <p>A gentle space where children read, listen, and reflect together.</p>
+</section>
+
+<!-- ABOUT -->
+<section class="section container">
+  <h2 class="section-title">About</h2>
+  <p class="text-center col-md-8 mx-auto">
+    A calm, structured space where children engage with books, develop listening skills,
+    and reflect thoughtfully in a supportive environment.
+  </p>
+</section>
+
+<!-- BOOK DISPLAY -->
+<section class="section book-section">
+  <div class="container">
+    <h2 class="section-title">Book of the Day</h2>
+
+    <div class="row g-4 align-items-center">
+      <div class="col-md-5">
+        <img id="displayImage" class="book-img"
+             src="https://via.placeholder.com/400x300?text=No+Book+Selected"
+             alt="Book Image">
+      </div>
+      <div class="col-md-7">
+        <div class="card p-4">
+          <h4 id="displayTitle">No book selected yet</h4>
+          <p><strong>Theme:</strong> <span id="displayTheme">—</span></p>
+          <p id="displayText">Use the section below to update today’s book.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UPDATE FORM -->
+<section class="section container">
+  <h2 class="section-title">Update Book of the Day</h2>
+
+  <div class="card p-4 col-md-8 mx-auto">
+    <div class="mb-3">
+      <label class="form-label">Book Image</label>
+      <input type="file" class="form-control" id="imageInput" accept="image/*">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Book Title</label>
+      <input type="text" class="form-control" id="titleInput">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Theme</label>
+      <input type="text" class="form-control" id="themeInput">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Reflection / Description</label>
+      <textarea class="form-control" rows="4" id="textInput"></textarea>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary w-100" onclick="saveBook()">Save Book</button>
+      <button class="btn btn-outline-secondary w-100" onclick="clearBook()">Clear</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Read to Reflect Community
+</footer>
+
+<script>
+  const placeholder =
+    "https://via.placeholder.com/400x300?text=No+Book+Selected";
+
+  document.getElementById("imageInput").addEventListener("change", function () {
+    const file = this.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      document.getElementById("displayImage").src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function saveBook() {
+    const title = titleInput.value.trim();
+    const theme = themeInput.value.trim();
+    const text = textInput.value.trim();
+    const image = displayImage.src;
+
+    if (!title || !theme || !text) {
+      alert("Please fill all fields before saving.");
+      return;
+    }
+
+    localStorage.setItem("bookTitle", title);
+    localStorage.setItem("bookTheme", theme);
+    localStorage.setItem("bookText", text);
+    localStorage.setItem("bookImage", image);
+
+    loadBook();
+  }
+
+  function clearBook() {
+    localStorage.clear();
+    location.reload();
+  }
+
+  function loadBook() {
+    displayTitle.innerText = localStorage.getItem("bookTitle") || "No book selected yet";
+    displayTheme.innerText = localStorage.getItem("bookTheme") || "—";
+    displayText.innerText = localStorage.getItem("bookText") || "";
+
+    const img = localStorage.getItem("bookImage");
+    displayImage.src = img || placeholder;
+
+    titleInput.value = localStorage.getItem("bookTitle") || "";
+    themeInput.value = localStorage.getItem("bookTheme") || "";
+    textInput.value = localStorage.getItem("bookText") || "";
+  }
+
+  loadBook();
+</script>
+
+</body>
+</html>
